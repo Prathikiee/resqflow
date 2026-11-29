@@ -66,3 +66,10 @@ body {
 .leaflet-popup-tip {
   background: #ffffff !important;
 }
+
+/* Isolate Leaflet stacking context so internal z-indices (up to 1000)
+   don't escape and paint over modal overlays (z-50 = 50). */
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
+}
